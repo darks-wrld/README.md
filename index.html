@@ -208,7 +208,7 @@
       if(calculateSemesterBtn) {
         calculateSemesterBtn.addEventListener('click', () => {
           const courses = document.querySelectorAll('.semester-course');
-          let totalPoints = 0;
+          let totalWeightedMarks = 0;
           let totalCredits = 0;
           let allValid = true;
 
@@ -220,7 +220,7 @@
               allValid = false;
             } else {
               totalCredits += creditHours;
-              totalPoints += calculateGradePoints(marks) * creditHours;
+              totalWeightedMarks += marks * creditHours; // Use raw marks for CWA
             }
           });
 
@@ -229,33 +229,20 @@
             return;
           }
 
-          const cwa = totalPoints / totalCredits;
-          const gpa = Math.max(0, (cwa / 20) - 1);
+          const cwa = totalWeightedMarks / totalCredits;
+          const gpa = Math.min(4.0, cwa / 20); // New GPA formula, capped at 4.0
 
           const resultSection = document.getElementById('semester-result-section');
           resultSection.innerHTML = `
             <div class="result-card bg-gray-50 p-6 rounded-lg border border-gray-200">
               <h3 class="text-lg font-medium text-gray-700 mb-3">Your Semester Results</h3>
               <p class="text-2xl font-bold text-purple-600">Semester CWA: ${cwa.toFixed(2)}</p>
-              <p class="text-2xl font-bold text-purple-600 mt-2">Semester GPA: ${gpa.toFixed(2)}</p>
+              <p class="text-2xl font-bold text-purple-600 mt-2">Estimated GPA (4.0 Scale): ${gpa.toFixed(2)}</p>
             </div>
           `;
           resultSection.classList.remove('hidden');
           resultSection.scrollIntoView({ behavior: 'smooth' });
         });
-      }
-
-      function calculateGradePoints(marks) {
-        if (marks >= 80) return 100;
-        if (marks >= 75) return 80;
-        if (marks >= 70) return 75;
-        if (marks >= 65) return 70;
-        if (marks >= 60) return 65;
-        if (marks >= 55) return 60;
-        if (marks >= 50) return 55;
-        if (marks >= 45) return 50;
-        if (marks >= 40) return 45;
-        return 0;
       }
     });
   </script>
