@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GPA/CWA Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>GPA/CWA Calculator</h1>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="card">
+            <h2>Check Your GPA/CWA</h2>
+            <p>Enter your current CWA to see your GPA.</p>
+            <form id="check-gpa-form">
+                <input type="number" id="current-cwa" placeholder="Enter Current CWA" step="0.01" required>
+                <button type="submit">Check GPA</button>
+            </form>
+            <div id="gpa-result"></div>
+        </div>
+
+        <div class="card">
+            <h2>Calculate New GPA/CWA</h2>
+            <form id="calculator-form">
+                <div id="courses-container">
+                    <div class="course-header">
+                        <span>Subject</span>
+                        <span>Credit Hours</span>
+                        <span>Marks (%)</span>
+                    </div>
+                    <div class="course">
+                        <input type="text" placeholder="e.g., Intro to Programming" class="subject" required>
+                        <input type="number" placeholder="e.g., 3" class="credit-hours" min="1" required>
+                        <input type="number" placeholder="e.g., 85" class="marks" min="0" max="100" required>
+                    </div>
+                </div>
+                <button type="button" id="add-course">Add Another Course</button>
+                <button type="submit">Calculate</button>
+            </form>
+            <div id="calculation-result"></div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 GPA/CWA Calculator. Created with ❤️.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
