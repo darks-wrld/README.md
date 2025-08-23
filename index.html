@@ -1,57 +1,261 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GPA/CWA Calculator</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CWA Target Calculator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Animated Gradient Background */
+    .animated-bg {
+      background: linear-gradient(270deg, #0f0f0f, #1a1a1a, #764ba2, #ea6699);
+      background-size: 800% 800%;
+      animation: gradientShift 15s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .result-card {
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    input:focus {
+      box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.3);
+    }
+  </style>
 </head>
-<body>
-    <header>
-        <div class="container">
-            <h1>GPA/CWA Calculator</h1>
-        </div>
-    </header>
+<body class="min-h-screen bg-gray-50 font-sans">
+  <!-- Header with Animated Gradient -->
+  <div class="animated-bg text-white py-12 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="flex justify-center mb-6">
+        <!-- Using a placeholder for the logo -->
+        <img src="https://placehold.co/128x128/ffffff/764ba2/png?text=Logo" alt="The Darks Logo" class="rounded-full border-4 border-white w-32 h-32 object-cover" />
+      </div>
+      <h1 class="text-4xl font-bold mb-4">CWA & GPA Calculator</h1>
+      <p class="text-xl opacity-90">Your all-in-one tool for academic planning</p>
+    </div>
+  </div>
 
-    <main class="container">
-        <div class="card">
-            <h2>Check Your GPA/CWA</h2>
-            <p>Enter your current CWA to see your GPA.</p>
-            <form id="check-gpa-form">
-                <input type="number" id="current-cwa" placeholder="Enter Current CWA" step="0.01" required>
-                <button type="submit">Check GPA</button>
-            </form>
-            <div id="gpa-result"></div>
+  <div class="max-w-4xl mx-auto px-4 py-12">
+    <!-- CWA Target Calculator -->
+    <div class="bg-white rounded-xl shadow-xl overflow-hidden mb-12">
+      <div class="p-8">
+        <h2 class="text-2xl font-semibold text-gray-800 mb-6">CWA Target Calculator</h2>
+
+        <div class="grid md:grid-cols-2 gap-8">
+          <div>
+            <label class="block text-gray-700 mb-2 font-medium" for="current-cwa">Current CWA</label>
+            <input type="number" id="current-cwa" min="0" max="100" step="0.01"
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-purple-500"
+              placeholder="e.g. 65.5">
+          </div>
+
+          <div>
+            <label class="block text-gray-700 mb-2 font-medium" for="completed-credits">Completed Credits</label>
+            <input type="number" id="completed-credits" min="0" step="1"
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-purple-500"
+              placeholder="Total credits earned so far">
+          </div>
+
+          <div>
+            <label class="block text-gray-700 mb-2 font-medium" for="target-cwa">Target CWA</label>
+            <input type="number" id="target-cwa" min="0" max="100" step="0.01"
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-purple-500"
+              placeholder="Your desired CWA">
+          </div>
+
+          <div>
+            <label class="block text-gray-700 mb-2 font-medium" for="upcoming-credits">Upcoming Credits</label>
+            <input type="number" id="upcoming-credits" min="1" step="1"
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-purple-500"
+              placeholder="Total credits for next semester">
+          </div>
         </div>
 
-        <div class="card">
-            <h2>Calculate New GPA/CWA</h2>
-            <form id="calculator-form">
-                <div id="courses-container">
-                    <div class="course-header">
-                        <span>Subject</span>
-                        <span>Credit Hours</span>
-                        <span>Marks (%)</span>
-                    </div>
-                    <div class="course">
-                        <input type="text" placeholder="e.g., Intro to Programming" class="subject" required>
-                        <input type="number" placeholder="e.g., 3" class="credit-hours" min="1" required>
-                        <input type="number" placeholder="e.g., 85" class="marks" min="0" max="100" required>
-                    </div>
+        <button id="calculate-btn" class="mt-8 w-full py-3 bg-purple-600 hover:bg-purple-700 text-white font-bold rounded-lg transition duration-200">
+          Calculate Required Grades
+        </button>
+      </div>
+    </div>
+
+    <div id="result-section" class="hidden">
+      <!-- Target Analysis Result Card -->
+    </div>
+
+    <!-- Semester CWA/GPA Calculator -->
+    <div class="bg-white rounded-xl shadow-xl overflow-hidden mb-12">
+      <div class="p-8">
+        <h2 class="text-2xl font-semibold text-gray-800 mb-6">Semester CWA/GPA Calculator</h2>
+
+        <div id="semester-courses-container">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-2 font-medium text-sm text-gray-600">
+            <span>Subject Name</span>
+            <span>Credit Hours</span>
+            <span>Marks (%)</span>
+          </div>
+          <!-- Course Input Row -->
+          <div class="grid md:grid-cols-3 gap-4 mb-4 semester-course">
+            <input type="text" placeholder="e.g., Intro to AI" class="subject w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-purple-500" required>
+            <input type="number" placeholder="e.g., 3" min="1" class="credit-hours w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-purple-500" required>
+            <input type="number" placeholder="e.g., 85" min="0" max="100" class="marks w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-purple-500" required>
+          </div>
+        </div>
+
+        <div class="flex justify-start items-center mt-8 gap-4">
+          <button id="add-semester-course-btn" class="py-3 px-6 bg-green-600 hover:bg-green-700 text-white font-bold rounded-lg transition duration-200">
+            Add Course
+          </button>
+          <button id="calculate-semester-btn" class="py-3 px-6 bg-purple-600 hover:bg-purple-700 text-white font-bold rounded-lg transition duration-200">
+            Calculate
+          </button>
+        </div>
+
+        <div id="semester-result-section" class="hidden mt-8">
+          <!-- Semester Result Card -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+      // --- CWA Target Calculator Logic ---
+      const calculateBtn = document.getElementById('calculate-btn');
+      if(calculateBtn) {
+        calculateBtn.addEventListener('click', calculateRequiredCWA);
+      }
+
+      function calculateRequiredCWA() {
+        const currentCWA = parseFloat(document.getElementById('current-cwa').value);
+        const completedCredits = parseFloat(document.getElementById('completed-credits').value);
+        const targetCWA = parseFloat(document.getElementById('target-cwa').value);
+        const upcomingCredits = parseFloat(document.getElementById('upcoming-credits').value);
+
+        if (isNaN(currentCWA) || isNaN(completedCredits) || isNaN(targetCWA) || isNaN(upcomingCredits)) {
+          alert('Please fill in all fields for the Target Calculator with valid numbers.');
+          return;
+        }
+
+        const totalPoints = targetCWA * (completedCredits + upcomingCredits);
+        const achievedPoints = currentCWA * completedCredits;
+        const requiredPoints = totalPoints - achievedPoints;
+        const requiredAverage = requiredPoints / upcomingCredits;
+
+        const scenario70 = (achievedPoints + (70 * upcomingCredits)) / (completedCredits + upcomingCredits);
+        const scenario80 = (achievedPoints + (80 * upcomingCredits)) / (completedCredits + upcomingCredits);
+
+        const resultSection = document.getElementById('result-section');
+        resultSection.innerHTML = `
+          <div class="result-card bg-white rounded-xl shadow-xl overflow-hidden">
+            <div class="p-8">
+              <h2 class="text-2xl font-semibold text-gray-800">Your Target Analysis</h2>
+              <div class="mt-6 space-y-6">
+                <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                  <h3 class="text-lg font-medium text-gray-700 mb-3">Required Average</h3>
+                  <p class="text-4xl font-bold text-purple-600">${requiredAverage.toFixed(2)}</p>
+                  <p class="text-gray-600 mt-2">Average CWA needed in your upcoming courses</p>
                 </div>
-                <button type="button" id="add-course">Add Another Course</button>
-                <button type="submit">Calculate</button>
-            </form>
-            <div id="calculation-result"></div>
-        </div>
-    </main>
+                <div class="grid md:grid-cols-2 gap-6">
+                  <div class="p-6 bg-yellow-50 rounded-lg border border-yellow-200">
+                    <h3 class="text-lg font-medium text-yellow-800 mb-3">If You Get 70% Average</h3>
+                    <p class="text-3xl font-bold text-yellow-600">${scenario70.toFixed(2)}</p>
+                    <p class="text-yellow-700 mt-2">Your CWA after next semester</p>
+                  </div>
+                  <div class="p-6 bg-blue-50 rounded-lg border border-blue-200">
+                    <h3 class="text-lg font-medium text-blue-800 mb-3">If You Get 80% Average</h3>
+                    <p class="text-3xl font-bold text-blue-600">${scenario80.toFixed(2)}</p>
+                    <p class="text-blue-700 mt-2">Your CWA after next semester</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        resultSection.classList.remove('hidden');
+        resultSection.scrollIntoView({ behavior: 'smooth' });
+      }
 
-    <footer>
-        <div class="container">
-            <p>&copy; 2025 GPA/CWA Calculator. Created with ❤️.</p>
-        </div>
-    </footer>
+      // --- Semester CWA/GPA Calculator Logic ---
+      const addCourseBtn = document.getElementById('add-semester-course-btn');
+      if(addCourseBtn) {
+        addCourseBtn.addEventListener('click', () => {
+          const coursesContainer = document.getElementById('semester-courses-container');
+          const newCourse = document.createElement('div');
+          newCourse.classList.add('grid', 'md:grid-cols-3', 'gap-4', 'mb-4', 'semester-course');
+          newCourse.innerHTML = `
+              <input type="text" placeholder="e.g., Web Development" class="subject w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-purple-500" required>
+              <input type="number" placeholder="e.g., 3" min="1" class="credit-hours w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-purple-500" required>
+              <input type="number" placeholder="e.g., 90" min="0" max="100" class="marks w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-purple-500" required>
+          `;
+          coursesContainer.appendChild(newCourse);
+        });
+      }
 
-    <script src="script.js"></script>
+      const calculateSemesterBtn = document.getElementById('calculate-semester-btn');
+      if(calculateSemesterBtn) {
+        calculateSemesterBtn.addEventListener('click', () => {
+          const courses = document.querySelectorAll('.semester-course');
+          let totalPoints = 0;
+          let totalCredits = 0;
+          let allValid = true;
+
+          courses.forEach(course => {
+            const creditHours = parseFloat(course.querySelector('.credit-hours').value);
+            const marks = parseFloat(course.querySelector('.marks').value);
+
+            if (isNaN(creditHours) || isNaN(marks) || creditHours <= 0 || marks < 0 || marks > 100) {
+              allValid = false;
+            } else {
+              totalCredits += creditHours;
+              totalPoints += calculateGradePoints(marks) * creditHours;
+            }
+          });
+
+          if (!allValid || totalCredits === 0) {
+            alert('Please fill in all semester course fields correctly.');
+            return;
+          }
+
+          const cwa = totalPoints / totalCredits;
+          const gpa = Math.max(0, (cwa / 20) - 1);
+
+          const resultSection = document.getElementById('semester-result-section');
+          resultSection.innerHTML = `
+            <div class="result-card bg-gray-50 p-6 rounded-lg border border-gray-200">
+              <h3 class="text-lg font-medium text-gray-700 mb-3">Your Semester Results</h3>
+              <p class="text-2xl font-bold text-purple-600">Semester CWA: ${cwa.toFixed(2)}</p>
+              <p class="text-2xl font-bold text-purple-600 mt-2">Semester GPA: ${gpa.toFixed(2)}</p>
+            </div>
+          `;
+          resultSection.classList.remove('hidden');
+          resultSection.scrollIntoView({ behavior: 'smooth' });
+        });
+      }
+
+      function calculateGradePoints(marks) {
+        if (marks >= 80) return 100;
+        if (marks >= 75) return 80;
+        if (marks >= 70) return 75;
+        if (marks >= 65) return 70;
+        if (marks >= 60) return 65;
+        if (marks >= 55) return 60;
+        if (marks >= 50) return 55;
+        if (marks >= 45) return 50;
+        if (marks >= 40) return 45;
+        return 0;
+      }
+    });
+  </script>
 </body>
 </html>
